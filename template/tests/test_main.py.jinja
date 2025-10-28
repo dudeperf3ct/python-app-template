@@ -1,0 +1,16 @@
+"""Tests for main module."""
+
+from {{ project_slug }}.main import main
+
+
+def test_main_returns_zero():
+    """Test that main returns success code."""
+    assert main() == 0
+
+
+def test_main_runs_without_error():
+    """Test that main executes without raising exceptions."""
+    try:
+        main()
+    except Exception as e:
+        raise AssertionError(f"main() raised {e}") from e

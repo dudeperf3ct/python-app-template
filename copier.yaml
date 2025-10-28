@@ -1,0 +1,61 @@
+# Template configuration
+_subdirectory: template
+
+# Inputs for new project
+project_slug:
+  type: str
+  help: Project name (for directory/module name)
+  default: "my_python_project"
+  validator: >-
+    {% if not (project_slug | regex_search('^[a-zA-Z_][a-zA-Z0-9_]*$')) %}
+    project_slug must be a valid Python identifier: start with a letter or underscore, followed by letters, digits, or underscores (no hyphens or spaces).
+    {% endif %}
+
+project_description:
+  type: str
+  help: Brief description
+  default: ""
+
+python_version:
+  type: str
+  help: Python version
+  default: "3.12"
+  choices:
+    - "3.10"
+    - "3.11"
+    - "3.12"
+    - "3.13"
+
+author_name:
+  type: str
+  help: Project author
+  default: ""
+
+author_email:
+  type: str
+  help: Author email
+  default: ""
+
+use_github_actions:
+  type: bool
+  help: Add GitHub Actions CI?
+  default: false
+
+use_mypy:
+  type: bool
+  help: Add mypy type checking?
+  default: false
+
+license:
+  type: str
+  help: Choose a license
+  default: "MIT"
+  choices:
+    - "MIT"
+    - "Apache-2.0"
+    - "None"
+
+copyright_year:
+  type: int
+  help: Copyright year
+  default: 2025

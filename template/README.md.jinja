@@ -1,0 +1,73 @@
+# {{ project_slug }}
+
+{{ project_description }}
+
+## Installation
+
+This project uses [uv](https://docs.astral.sh/uv/) for dependency management.
+
+```bash
+# Install uv if you haven't already
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Install dependencies
+uv sync
+```
+
+## Usage
+
+```bash
+# Run the application
+uv run python {{ project_slug }}/main.py
+```
+
+## Development
+
+### Setup
+
+```bash
+# Install pre-commit hooks
+uv run pre-commit install
+```
+
+### Running Tests
+
+```bash
+# Run tests
+uv run pytest
+
+# Run tests with coverage
+uv run pytest --cov
+```
+
+### Code Quality
+
+Pre-commit hooks will automatically run on commit. To run manually:
+
+```bash
+# Run all pre-commit hooks
+uv run pre-commit run --all-files
+```
+
+## Project Structure
+
+```
+{{ project_slug }}/
+├── {{ project_slug }}/    # Main package
+│   ├── __init__.py
+│   └── main.py
+├── tests/                 # Test files
+│   ├── __init__.py
+│   └── test_main.py
+├── pyproject.toml        # Project configuration
+└── README.md
+```
+
+## License
+{% if license == "MIT" %}
+This project is licensed under the MIT License - see the LICENSE file for details.
+{%- elif license == "Apache-2.0" %}
+This project is licensed under the Apache License 2.0 - see the LICENSE file for details.
+{%- elif license == "None" %}
+All rights reserved.
+{%- endif %}
